@@ -12,9 +12,9 @@
     "reliable": true
   },
   "volatility=medium": {
-    "n": 38,
-    "win_rate": 21.1,
-    "avg_pnl_pct": -0.55,
+    "n": 39,
+    "win_rate": 20.5,
+    "avg_pnl_pct": -0.58,
     "reliable": true
   }
 }
