@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261130T150100Z",
-  "started_at": "2026-11-30T15:01:00.156275+00:00",
-  "finished_at": "2026-11-30T15:01:02.788028+00:00",
+  "run_id": "hourly-20261130T160101Z",
+  "started_at": "2026-11-30T16:01:01.152150+00:00",
+  "finished_at": "2026-11-30T16:01:04.096207+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest hourly BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-11-30T15:01:00.156304+00:00",
-      "finished_at": "2026-11-30T15:01:02.375430+00:00",
-      "duration_ms": 2219,
+      "started_at": "2026-11-30T16:01:01.152211+00:00",
+      "finished_at": "2026-11-30T16:01:03.519989+00:00",
+      "duration_ms": 2367,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 201,
-        "latest_closed_candle": "2026-11-30 14:00:00",
-        "latest_close": 59035.7,
+        "latest_closed_candle": "2026-11-30 15:00:00",
+        "latest_close": 58832.0,
         "note": "The hour still in progress is left out until it closes"
       },
       "error": null
@@ -29,9 +29,9 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.375450+00:00",
-      "finished_at": "2026-11-30T15:01:02.377493+00:00",
-      "duration_ms": 2,
+      "started_at": "2026-11-30T16:01:03.520008+00:00",
+      "finished_at": "2026-11-30T16:01:03.521558+00:00",
+      "duration_ms": 1,
       "outputs": {
         "rows_checked": 201,
         "warnings": [],
@@ -44,15 +44,15 @@
       "employee": "indicator_analyst",
       "description": "Compute the 24h and 72h moving averages",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.377511+00:00",
-      "finished_at": "2026-11-30T15:01:02.382442+00:00",
-      "duration_ms": 4,
+      "started_at": "2026-11-30T16:01:03.521575+00:00",
+      "finished_at": "2026-11-30T16:01:03.525109+00:00",
+      "duration_ms": 3,
       "outputs": {
-        "candle": "2026-11-30 14:00:00",
-        "close": 59035.7,
-        "short_ma": 59825.01,
-        "long_ma": 59585.69,
-        "gap_pct": 0.402,
+        "candle": "2026-11-30 15:00:00",
+        "close": 58832.0,
+        "short_ma": 59779.63,
+        "long_ma": 59568.67,
+        "gap_pct": 0.354,
         "windows": "24h / 72h"
       },
       "error": null
@@ -62,8 +62,8 @@
       "employee": "signal_watcher",
       "description": "Check whether the averages crossed this hour",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.382940+00:00",
-      "finished_at": "2026-11-30T15:01:02.383438+00:00",
+      "started_at": "2026-11-30T16:01:03.525506+00:00",
+      "finished_at": "2026-11-30T16:01:03.525831+00:00",
       "duration_ms": 0,
       "outputs": {
         "crossover": "none",
@@ -79,18 +79,18 @@
       "employee": "risk_officer",
       "description": "Check drawdown against the kill switch and the stop-loss",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.383452+00:00",
-      "finished_at": "2026-11-30T15:01:02.383513+00:00",
+      "started_at": "2026-11-30T16:01:03.525842+00:00",
+      "finished_at": "2026-11-30T16:01:03.525889+00:00",
       "duration_ms": 0,
       "outputs": {
-        "equity": 902.55,
+        "equity": 900.48,
         "peak_equity": 1016.27,
-        "drawdown_pct": -11.19,
+        "drawdown_pct": -11.39,
         "kill_switch_at_pct": -20.0,
         "trading_halted": false,
         "entry_price": 59492.2,
         "stop_loss_price": 57707.43,
-        "distance_to_stop_pct": 2.25
+        "distance_to_stop_pct": 1.91
       },
       "error": null
     },
@@ -99,17 +99,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.383523+00:00",
-      "finished_at": "2026-11-30T15:01:02.668261+00:00",
-      "duration_ms": 284,
+      "started_at": "2026-11-30T16:01:03.525895+00:00",
+      "finished_at": "2026-11-30T16:01:03.852290+00:00",
+      "duration_ms": 326,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.1259,
+        "score": -0.098,
         "sample": [
-          "Binance's emergency fund is out of bitcoin, months after buying 15,000 BTC",
-          "Strategy\u2019s MSCI index exit may weigh on bitcoin\u2019s price",
-          "Live updates: Bitcoin holding near $59,000, eyeing almost a 25% loss for November"
+          "DATs are attracting activist investors. Here\u2019s what shareholders can expect",
+          "Malaysia\u2019s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in",
+          "Crypto powers daily payments across Latin America, frequently without users knowing"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -121,9 +121,9 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.668283+00:00",
-      "finished_at": "2026-11-30T15:01:02.787434+00:00",
-      "duration_ms": 119,
+      "started_at": "2026-11-30T16:01:03.852314+00:00",
+      "finished_at": "2026-11-30T16:01:04.095425+00:00",
+      "duration_ms": 243,
       "outputs": {
         "value": 19,
         "label": "Extreme Fear",
@@ -136,16 +136,16 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.787458+00:00",
-      "finished_at": "2026-11-30T15:01:02.787592+00:00",
+      "started_at": "2026-11-30T16:01:04.095454+00:00",
+      "finished_at": "2026-11-30T16:01:04.095601+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 59035.7,
+        "price": 58832.0,
         "cash_before": 302.6,
         "cash_after": 302.6,
         "btc_after": 0.0101625,
-        "equity": 902.55,
+        "equity": 900.48,
         "in_position": true
       },
       "error": null
@@ -155,8 +155,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-11-30T15:01:02.787602+00:00",
-      "finished_at": "2026-11-30T15:01:02.787912+00:00",
+      "started_at": "2026-11-30T16:01:04.095608+00:00",
+      "finished_at": "2026-11-30T16:01:04.096076+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
