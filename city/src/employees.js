@@ -69,7 +69,7 @@ export const EMPLOYEES = [
 ];
 
 export const RUN_SCHEDULES = {
-  hourly: "Checks every 15 minutes (:07, :22, :37, :52 UTC) and acts once per new hourly candle. GitHub often runs late or skips checks; missed crossovers are caught up on the next run.",
+  hourly: "Checks every 15 minutes (:07, :22, :37, :52 UTC) but, since 2026-12-01, only acts once per new DAILY candle (hold BTC above its 100-day average, cash below). Kept on the 15-minute schedule from the retired hourly strategy; GitHub often runs late or skips checks, missed signals are caught up on the next run.",
   daily: "Once a day at 00:15 UTC",
   experiments: "Alongside the hourly bot. The hourly experiments act once per new hourly candle, the daily BTC and ETH ones once per new daily candle (00:00 UTC). Paper money only; none of these strategies has a confirmed edge.",
   manual: "Not scheduled, runs only when started by hand",

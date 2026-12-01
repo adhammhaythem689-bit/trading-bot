@@ -1,31 +1,44 @@
 """
 Step 6: live paper trading -- built on the shared engine.
 
+STRATEGY CHANGE (2026-12-01): this used to trade an hourly 24h/72h moving-
+average crossover. After 3 months live (and a walk-forward backtest done
+earlier in this project) that rule never beat simply holding BTC -- see
+runlog/hourly_history.jsonl and relearn_history.csv for the old numbers.
+The only rule that beat holding across every test run on this project
+(a 2018-2026 walk-forward backtest, and the separate daily_btc paper
+experiment running since 2026-11-11) is much simpler: hold BTC while its
+price is above its own 100-day average, cash otherwise. This script now
+trades that rule instead. The account's cash/BTC balance carries over
+unchanged -- the strategy changed, the money didn't reset -- see
+migrate_legacy_state() below.
+
+No kill switch: the 100-day-average rule's own backtest had drawdowns
+bigger than 20% in normal conditions (this is a slow, patient trend
+follower, not a tightly-managed account), so a 20% kill switch would halt
+it on ordinary dips. Risk is managed only by the per-trade 10% stop-loss
+and by holding cash whenever price is below the average. This matches how
+the daily_btc/daily_eth paper experiments in 12_experiments.py are already
+configured (see engine/experiment.py).
+
 Runs against live price updates from Kraken's public API instead of a fixed
 CSV. No account or API key needed, this only reads public market data and
 tracks a simulated ("paper") balance locally in paper_state.json.
 
-Critically, this now calls engine.backtest.step_decision(), the EXACT SAME
-function the backtester uses, instead of a second hand-written copy of the
-stop-loss/sizing/kill-switch logic. That duplication was a real risk (it
-already caused one bug, a feature computed differently in two copies) and
-is now structurally impossible: there is only one implementation.
+Reuses engine.experiment.step(), the EXACT SAME function the daily_btc/
+daily_eth paper experiments use, instead of a second hand-written copy of
+the stop-loss/buy/sell logic.
 
 Uses Kraken rather than Binance because Binance blocks requests from cloud/
 datacenter IP ranges (including GitHub Actions runners, error 451
-"restricted location"), while btc_usdt_1h.csv was fetched from Binance
-earlier from a residential connection, which isn't blocked. Kraken's BTC/USD
-price tracks Binance's BTC/USDT closely enough that this doesn't meaningfully
-affect the strategy, but the live feed and the backtested history do come
-from different (very similar) venues.
+"restricted location").
 
 Usage:
-    python 06_paper_trade.py            # run forever, check once per hour
+    python 06_paper_trade.py            # run forever, check every hour (only acts once a day)
     python 06_paper_trade.py --once      # check one time right now and exit (for testing)
 """
 import ccxt
 import csv
-import pandas as pd
 import json
 import os
 import sys
@@ -33,33 +46,42 @@ import time
 from datetime import datetime, timezone
 from importlib import import_module
 
-from engine.config import DEFAULT_CONFIG
-from engine.features import prepare, compute_bins
-from engine.backtest import step_decision
+import pandas as pd
+
 from engine.data import validate_ohlcv
+from engine.experiment import step as experiment_step
 from engine.runlog import RunLogger
-from engine.live import new_candles_since, effective_signal
+from engine.strategies import STRATEGIES
 
 _market_context_mod = import_module("09_market_context")
 get_news_sentiment = _market_context_mod.get_news_sentiment
 get_fear_greed = _market_context_mod.get_fear_greed
 
 SYMBOL = "BTC/USD"
-TIMEFRAME = "1h"
-config = DEFAULT_CONFIG
+TIMEFRAME = "1d"
+TIMEFRAME_DELTA = pd.Timedelta(days=1)
+STRATEGY_NAME = "price_above_sma"
+STRATEGY_PARAMS = {"window": 100}
+STOP_LOSS_PCT = 0.10
+KILL_SWITCH = None  # see module docstring
+STARTING_BALANCE = 1000.0
+# When this paper account actually began (the old hourly strategy), kept so
+# "return since start" still reflects the whole history, not just the part
+# since the strategy change.
+ORIGINAL_STARTED_AT = "2026-10-11T10:00:00+00:00"
+ORIGINAL_START_PRICE = 82989.58
 
 STATE_FILE = "paper_state.json"
 LOG_FILE = "paper_trade_log.csv"
 CONTEXT_LOG_FILE = "market_context_log.csv"
-LEARNED_FILTERS_FILE = "learned_filters.json"
 
 exchange = ccxt.kraken()
 
 
 STATE_FIELDS = {
     "cash": (int, float), "btc": (int, float), "in_position": bool,
-    "entry_price": (int, float), "peak_equity": (int, float),
-    "trading_halted": bool,
+    "entry_price": (int, float), "stopped": bool, "peak_equity": (int, float),
+    "halted": bool, "starting_cash": (int, float), "trades": int,
 }
 
 
@@ -87,6 +109,28 @@ def validate_state(state):
     return state
 
 
+def migrate_legacy_state(state):
+    """One-time migration from the old hourly MA-crossover account shape
+    (cash/btc/in_position/entry_price/peak_equity/trading_halted) to the
+    daily trend-following shape used by engine.experiment.step(). Carries
+    the real cash/btc/peak_equity forward: the strategy changed, the
+    account didn't reset. Safe because the old account was flat (not
+    holding BTC) at the moment of the switch, so there's no open position
+    whose entry price would need reinterpreting under the new rule."""
+    if state["in_position"]:
+        raise CorruptStateError(
+            "refusing to auto-migrate: the old strategy still has an open BTC "
+            "position. Close it under the old logic first, or migrate by hand."
+        )
+    return {
+        "cash": state["cash"], "btc": state["btc"], "in_position": False,
+        "entry_price": 0.0, "stopped": False, "peak_equity": state["peak_equity"],
+        "halted": False, "last_candle_ts": None,
+        "start_price": ORIGINAL_START_PRICE, "started_at": ORIGINAL_STARTED_AT,
+        "starting_cash": STARTING_BALANCE, "trades": 0,
+    }
+
+
 def load_state():
     """Load paper_state.json, or start a fresh account if (and only if) the
     file has genuinely never existed. A file that exists but fails to parse
@@ -96,43 +140,25 @@ def load_state():
     """
     if not os.path.exists(STATE_FILE):
         return {
-            "cash": config.starting_balance, "btc": 0.0, "in_position": False,
-            "entry_price": 0.0, "peak_equity": config.starting_balance,
-            "trading_halted": False, "last_candle_ts": None,
+            "cash": STARTING_BALANCE, "btc": 0.0, "in_position": False,
+            "entry_price": 0.0, "stopped": False, "peak_equity": STARTING_BALANCE,
+            "halted": False, "last_candle_ts": None,
+            "start_price": ORIGINAL_START_PRICE, "started_at": ORIGINAL_STARTED_AT,
+            "starting_cash": STARTING_BALANCE, "trades": 0,
         }
     with open(STATE_FILE) as f:
         try:
             state = json.load(f)
         except json.JSONDecodeError as e:
             raise CorruptStateError(f"{STATE_FILE} is not valid JSON: {e}") from e
+    if "stopped" not in state:
+        state = migrate_legacy_state(state)
     return validate_state(state)
 
 
 def save_state(state):
     with open(STATE_FILE, "w") as f:
         json.dump(state, f, indent=2)
-
-
-def load_learned_filters():
-    """Load the self-learning filter table, if 07_analyze_trades.py has produced one.
-
-    Note: the bins used to bucket conditions are fitted on the stored
-    Binance history (the same data and bins 10_auto_relearn.py used to build
-    learned_filters.json), then applied to live Kraken candles.
-    """
-    if not os.path.exists(LEARNED_FILTERS_FILE):
-        return None, None
-    with open(LEARNED_FILTERS_FILE) as f:
-        filters = json.load(f)
-    try:
-        from engine.data import load_ohlcv_csv
-        hist_df, _ = load_ohlcv_csv("btc_usdt_1h.csv")
-        hist_prepared = prepare(hist_df, config)
-        bins = compute_bins(hist_prepared)
-    except Exception as e:
-        print(f"WARNING: learned filter disabled this run, couldn't fit bins: {e}", file=sys.stderr)
-        return None, None
-    return filters, bins
 
 
 def append_csv(path, header, row):
@@ -146,23 +172,24 @@ def append_csv(path, header, row):
 
 
 def fetch_candles():
-    # enough candles to cover the indicator warm-up plus a gap of ~5 days of skipped runs
-    limit = config.long_window + 130
-    ohlcv = exchange.fetch_ohlcv(SYMBOL, timeframe=TIMEFRAME, limit=limit)
-    df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
+    """Kraken's daily candles: the closed ones, plus the open of the one still forming."""
+    rows = exchange.fetch_ohlcv(SYMBOL, timeframe=TIMEFRAME, limit=500)
+    df = pd.DataFrame(rows, columns=["timestamp", "open", "high", "low", "close", "volume"])
     df["timestamp"] = pd.to_datetime(df["timestamp"], unit="ms")
-    # Kraken includes the candle that's still forming. Its "close" is just the
-    # latest price, so decide only on fully closed candles, like the backtests do.
     now = pd.Timestamp.now(tz="UTC").tz_localize(None)
-    return df[df["timestamp"] + pd.Timedelta(hours=1) <= now].reset_index(drop=True)
+    closed = df[df["timestamp"] + TIMEFRAME_DELTA <= now].reset_index(drop=True)
+    forming = df[df["timestamp"] + TIMEFRAME_DELTA > now]
+    if forming.empty:
+        raise RuntimeError(f"Kraken returned no {TIMEFRAME} candle for the current period")
+    return closed, forming
 
 
 HOURLY_STEPS = [
-    ("fetch_prices", "price_fetcher", "Pull the latest hourly BTC/USD candles from Kraken"),
+    ("fetch_prices", "price_fetcher", "Pull the latest daily BTC/USD candles from Kraken"),
     ("check_data", "data_checker", "Check the candles for gaps, duplicates and bad prices"),
-    ("compute_indicators", "indicator_analyst", "Compute the 24h and 72h moving averages"),
-    ("check_signal", "signal_watcher", "Check whether the averages crossed this hour"),
-    ("check_risk", "risk_officer", "Check drawdown against the kill switch and the stop-loss"),
+    ("compute_indicators", "indicator_analyst", "Compute the 100-day average price"),
+    ("check_signal", "signal_watcher", "Check whether price is above or below its average"),
+    ("check_risk", "risk_officer", "Check the stop-loss distance (no kill switch on this strategy)"),
     ("read_news", "news_reader", "Read crypto headlines and score their sentiment"),
     ("read_mood", "mood_analyst", "Read the Crypto Fear & Greed index"),
     ("decide_trade", "trader", "Decide buy / sell / hold and update the paper portfolio"),
@@ -170,89 +197,87 @@ HOURLY_STEPS = [
 ]
 
 
-def run_once(state, learned_filters, bins):
-    log = RunLogger("hourly", HOURLY_STEPS)
+def _note_for(events):
+    if not events:
+        return "hold"
+    parts = []
+    for e in events:
+        if e["action"] == "BUY":
+            parts.append(f"BUY at {e['price']:.2f}")
+        elif e["action"] == "SELL" and e["reason"] == "stop_loss":
+            parts.append(f"STOP-LOSS exit, pnl {e['pnl_pct']:+.2f}%")
+        elif e["action"] == "SELL" and e["reason"] == "halt":
+            parts.append(f"KILL_SWITCH exit, pnl {e['pnl_pct']:+.2f}%")
+        elif e["action"] == "SELL":
+            parts.append(f"SELL at {e['price']:.2f}, pnl {e['pnl_pct']:+.2f}%")
+        elif e["action"] == "HALT":
+            parts.append(f"KILL_SWITCH triggered ({e['reason']})")
+    return "; ".join(parts) if parts else "hold"
+
+
+def run_once(state, run_type="hourly"):
+    log = RunLogger(run_type, HOURLY_STEPS)
     try:
-        state = _run_steps(log, state, learned_filters, bins)
+        state = _run_steps(log, state)
     finally:
         # The workflow runs every 15 minutes but a new candle only appears once
-        # an hour. "Nothing new" runs aren't written, so they don't create commits.
+        # a day. "Nothing new" runs aren't written, so they don't create commits.
         if log.run["status"] != "skipped":
             log.write()
     return state
 
 
-def _run_steps(log, state, learned_filters, bins):
+def _run_steps(log, state):
     with log.step("fetch_prices") as s:
-        raw = fetch_candles()
-        s.output(source=f"Kraken {SYMBOL}", closed_candles=len(raw),
-                 latest_closed_candle=raw["timestamp"].iloc[-1], latest_close=raw["close"].iloc[-1],
-                 note="The hour still in progress is left out until it closes")
+        closed, forming = fetch_candles()
+        s.output(source=f"Kraken {SYMBOL}", closed_candles=len(closed),
+                 latest_closed_candle=closed["timestamp"].iloc[-1] if len(closed) else None,
+                 latest_close=closed["close"].iloc[-1] if len(closed) else None,
+                 note="The day still in progress is left out until it closes")
 
     with log.step("check_data") as s:
-        raw, warnings = validate_ohlcv(raw, source="Kraken live fetch")
-        s.output(rows_checked=len(raw), warnings=[f"{w.kind}: {w.detail}" for w in warnings],
+        closed, warnings = validate_ohlcv(closed, timeframe_hours=24, source="Kraken live fetch")
+        s.output(rows_checked=len(closed), warnings=[f"{w.kind}: {w.detail}" for w in warnings],
                  verdict="clean" if not warnings else "warnings found")
 
-    with log.step("compute_indicators") as s:
-        df = prepare(raw, config)
-        latest = df.iloc[-1]
-        latest_ts = str(latest["timestamp"])
-        gap_pct = (latest["short_ma"] - latest["long_ma"]) / latest["long_ma"] * 100
-        s.output(candle=latest_ts, close=latest["close"],
-                 short_ma=round(latest["short_ma"], 2), long_ma=round(latest["long_ma"], 2),
-                 gap_pct=round(gap_pct, 3),
-                 windows=f"{config.short_window}h / {config.long_window}h")
-
-    new_rows, covers_gap = new_candles_since(df, state["last_candle_ts"])
-    if new_rows.empty:
-        reason = f"No new hourly candle since the last run ({latest_ts}), nothing to decide"
+    latest_ts = str(closed["timestamp"].iloc[-1])
+    last_seen = state["last_candle_ts"]
+    if last_seen == latest_ts:
+        reason = f"No new daily candle since the last run ({latest_ts}), nothing to decide"
         print(f"[{datetime.now(timezone.utc).isoformat()}] {reason}. Skipping.")
         log.skip_remaining(reason)
         log.finish("skipped", reason)
         return state
 
+    strat = STRATEGIES[STRATEGY_NAME]
+    target = strat["fn"](closed, **STRATEGY_PARAMS)
+
+    with log.step("compute_indicators") as s:
+        window = STRATEGY_PARAMS["window"]
+        avg = closed["close"].rolling(window).mean().iloc[-1]
+        close = closed["close"].iloc[-1]
+        s.output(candle=latest_ts, close=close, average_100d=round(avg, 2) if pd.notna(avg) else None,
+                 pct_above_average=round((close - avg) / avg * 100, 2) if pd.notna(avg) else None,
+                 window=f"{window} days")
+
     with log.step("check_signal") as s:
-        change, cross_ts, missed = effective_signal(new_rows)
-        late = cross_ts is not None and str(cross_ts) != latest_ts
-        crossover = "bullish (24h crossed above 72h)" if change == 1 else \
-                    "bearish (24h crossed below 72h)" if change == -1 else "none"
-        trend_up = latest["signal"] == 1
-        if change == 1:
-            meaning = "Buy signal: entering a position unless risk rules block it"
-        elif change == -1:
-            meaning = "Sell signal: exiting the position if one is open"
-        elif trend_up and not state["in_position"]:
-            meaning = "Trend is up, but the bot only buys after a fresh cross, so it waits"
-        elif trend_up:
-            meaning = "Trend still up, holding the open position"
-        else:
-            meaning = "Trend is down, staying out of the market"
-        info = {"crossover": crossover, "trend": "24h above 72h" if trend_up else "24h below 72h",
-                "what_it_means": meaning, "new_candles_checked": len(new_rows),
-                "missed_candles": missed}
-        if late:
-            hours_late = int((pd.Timestamp(latest_ts) - pd.Timestamp(cross_ts)).total_seconds() // 3600)
-            info["late_signal"] = (f"The cross happened at the {cross_ts} candle, but GitHub skipped the "
-                                   f"runs that should have caught it. Acting {hours_late}h late, at the current price.")
-        s.output(**info)
-        if not covers_gap:
-            s.warn("Runs were skipped for longer than the fetched data covers; "
-                   "a crossover before the oldest fetched candle could have been missed")
-        decision_row = latest.copy()
-        decision_row["position_change"] = change
+        trend_up = bool(target.iloc[-1] == 1)
+        was_in_position = state["in_position"]
+        meaning = ("Price is above its 100-day average: hold BTC" if trend_up else
+                   "Price is below its 100-day average: stay in cash")
+        s.output(trend="above 100-day average" if trend_up else "below 100-day average",
+                 what_it_means=meaning, currently_holding=was_in_position)
 
     with log.step("check_risk") as s:
-        price = latest["close"]
+        price = forming["open"].iloc[-1]
         equity = state["cash"] + state["btc"] * price
         peak = max(state["peak_equity"], equity)
         drawdown_pct = (equity - peak) / peak * 100
         risk = {"equity": round(equity, 2), "peak_equity": round(peak, 2),
                 "drawdown_pct": round(drawdown_pct, 2),
-                "kill_switch_at_pct": -config.max_drawdown_kill * 100,
-                "trading_halted": state["trading_halted"]}
+                "kill_switch": "disabled for this strategy -- see module docstring"}
         if state["in_position"]:
-            stop_price = state["entry_price"] * (1 - config.stop_loss_pct)
+            stop_price = state["entry_price"] * (1 - STOP_LOSS_PCT)
             risk.update(entry_price=round(state["entry_price"], 2), stop_loss_price=round(stop_price, 2),
                         distance_to_stop_pct=round((price - stop_price) / price * 100, 2))
         else:
@@ -273,23 +298,23 @@ def _run_steps(log, state, learned_filters, bins):
 
     with log.step("decide_trade") as s:
         before = {"cash": state["cash"], "btc": state["btc"]}
-        state, note = step_decision(state, decision_row, config, learned_filters=learned_filters, bins=bins)
-        if late and change != 0 and note != "hold":
-            note = f"{note} (late: cross was at {cross_ts})"
-        equity_now = state["cash"] + state["btc"] * price
-        s.output(decision=note, price=price, cash_before=round(before["cash"], 2),
+        forming_open = float(forming["open"].iloc[-1])
+        state, events, n_new = experiment_step(state, closed, target, forming_open,
+                                               stop_loss=STOP_LOSS_PCT, kill_switch=KILL_SWITCH)
+        note = _note_for(events)
+        equity_now = state["cash"] + state["btc"] * forming_open
+        s.output(decision=note, price=forming_open, cash_before=round(before["cash"], 2),
                  cash_after=round(state["cash"], 2), btc_after=round(state["btc"], 8),
-                 equity=round(equity_now, 2), in_position=state["in_position"])
-        print(f"[{latest_ts}] price={price:.2f} equity=${equity_now:.2f} "
-              f"in_position={state['in_position']} halted={state['trading_halted']} | {note}")
+                 equity=round(equity_now, 2), in_position=state["in_position"], new_candles_checked=n_new)
+        print(f"[{latest_ts}] price={forming_open:.2f} equity=${equity_now:.2f} "
+              f"in_position={state['in_position']} | {note}")
 
     with log.step("save_state") as s:
         append_csv(CONTEXT_LOG_FILE, ["timestamp", "news_label", "news_score", "fear_greed", "fear_greed_label"],
                    [latest_ts, news["label"], news["avg_compound"], mood["value"], mood["label"]])
         note_with_context = f"{note} | news={news['label']} fear_greed={mood['value']}"
         append_csv(LOG_FILE, ["timestamp", "event", "price", "cash", "btc", "equity", "note"],
-                   [latest_ts, "tick", price, state["cash"], state["btc"], equity_now, note_with_context])
-        state["last_candle_ts"] = latest_ts
+                   [latest_ts, "tick", forming_open, state["cash"], state["btc"], equity_now, note_with_context])
         save_state(state)
         s.output(files=[STATE_FILE, LOG_FILE, CONTEXT_LOG_FILE],
                  pushed_by="GitHub Actions, right after this run")
@@ -323,15 +348,13 @@ if __name__ == "__main__":
     except CorruptStateError as exc:
         report_corrupt_state(exc)
         sys.exit(1)
-    learned_filters, bins = load_learned_filters()
     print(f"Starting paper trader. Current state: {state}")
-    print(f"Learned filters loaded: {len(learned_filters) if learned_filters else 0} combinations")
 
     if not run_forever:
-        run_once(state, learned_filters, bins)
+        run_once(state)
     else:
         while True:
-            state = run_once(state, learned_filters, bins)
+            state = run_once(state)
             wait = seconds_until_next_hour() + 5  # small buffer past the hour
             print(f"Sleeping {wait}s until next candle check...\n")
             time.sleep(wait)

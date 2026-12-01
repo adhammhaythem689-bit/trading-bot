@@ -13,7 +13,9 @@ experiments = importlib.import_module("12_experiments")
 
 GOOD_PAPER_STATE = {
     "cash": 333.33, "btc": 0.008, "in_position": True, "entry_price": 82681.2,
-    "peak_equity": 1003.4, "trading_halted": False, "last_candle_ts": "2026-10-20 14:00:00",
+    "stopped": False, "peak_equity": 1003.4, "halted": False,
+    "last_candle_ts": "2026-10-20 14:00:00", "start_price": 82989.58,
+    "started_at": "2026-10-11T10:00:00+00:00", "starting_cash": 1000.0, "trades": 1,
 }
 
 GOOD_EXPERIMENT_STATE = {
@@ -71,7 +73,7 @@ def test_missing_file_starts_a_genuinely_new_account(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(paper_trade, "STATE_FILE", "paper_state.json")
     state = paper_trade.load_state()
-    assert state["cash"] == paper_trade.config.starting_balance
+    assert state["cash"] == paper_trade.STARTING_BALANCE
     assert state["last_candle_ts"] is None
 
 

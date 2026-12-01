@@ -79,6 +79,16 @@ PAGE = """
     <h1>Your Trading Bot</h1>
     <p class="subtitle">Paper trading (fake money, real market prices) on Bitcoin. Updates every 30 seconds.</p>
 
+    <div class="section">
+        <h2>What it's doing now</h2>
+        <p class="note" style="font-size:13px; color:#ccc;">
+            Since Dec 1, 2026: a slow, patient rule &mdash; hold Bitcoin whenever its price is above its own
+            100-day average, otherwise sit in cash, with a 10% stop-loss on any open position. This replaced
+            the old hourly buy-the-crossover strategy, which never beat simply holding Bitcoin in three months
+            of testing. The account balance carried over; only the strategy changed.
+        </p>
+    </div>
+
     <div class="cards" id="cards"></div>
 
     <div class="section">
@@ -87,7 +97,8 @@ PAGE = """
     </div>
 
     <div class="section">
-        <h2>Is it learning?</h2>
+        <h2>Old strategy's self-learning (retired Dec 1, 2026)</h2>
+        <p class="note">This is a historical record from the old hourly strategy and no longer affects live trades.</p>
         <p class="big-verdict" id="learningVerdict"></p>
         <div class="badges" id="learningBadges"></div>
     </div>
@@ -191,10 +202,13 @@ def index():
 
 @app.route("/api/status")
 def status():
-    state = {"cash": DEFAULT_CONFIG.starting_balance, "btc": 0.0, "in_position": False, "trading_halted": False}
+    state = {"cash": DEFAULT_CONFIG.starting_balance, "btc": 0.0, "in_position": False, "halted": False}
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE) as f:
             state = json.load(f)
+    # "trading_halted" was the field name under the old hourly strategy (retired
+    # 2026-12-01); the current daily strategy's state file calls it "halted".
+    halted = state.get("halted", state.get("trading_halted", False))
 
     history = []
     recent_events = []
@@ -214,7 +228,7 @@ def status():
         "equity": equity,
         "return_pct": return_pct,
         "in_position": state["in_position"],
-        "trading_halted": state["trading_halted"],
+        "trading_halted": halted,
         "last_price": last_price,
         "history": history,
         "recent_events": recent_events,

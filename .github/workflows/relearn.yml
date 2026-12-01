@@ -1,8 +1,12 @@
 name: Daily self-analysis re-learn
 
+# Paused 2026-12-01: this learns a filter for the old hourly MA-crossover
+# strategy (see learned_filters.json / engine/learning.py), which 06_paper_trade.py
+# retired that day in favor of a daily trend-following rule that doesn't use
+# this filter at all. Nothing live consumes this workflow's output anymore.
+# Kept as workflow_dispatch so it can still be run by hand for research, and
+# not deleted in case the hourly strategy (or its filter) is revisited later.
 on:
-  schedule:
-    - cron: "15 0 * * *"  # once a day at 00:15 UTC
   workflow_dispatch: {}
 
 permissions:
