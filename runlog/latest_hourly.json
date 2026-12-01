@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261201T080057Z",
-  "started_at": "2026-12-01T08:00:57.411636+00:00",
-  "finished_at": "2026-12-01T08:01:00.009658+00:00",
+  "run_id": "hourly-20261201T090056Z",
+  "started_at": "2026-12-01T09:00:56.098317+00:00",
+  "finished_at": "2026-12-01T09:00:58.576527+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -10,17 +10,17 @@
     {
       "step": "fetch_prices",
       "employee": "price_fetcher",
-      "description": "Pull the latest hourly BTC/USD candles from Kraken",
+      "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-01T08:00:57.411674+00:00",
-      "finished_at": "2026-12-01T08:00:59.722984+00:00",
-      "duration_ms": 2311,
+      "started_at": "2026-12-01T09:00:56.098349+00:00",
+      "finished_at": "2026-12-01T09:00:58.316529+00:00",
+      "duration_ms": 2218,
       "outputs": {
         "source": "Kraken BTC/USD",
-        "closed_candles": 201,
-        "latest_closed_candle": "2026-12-01 07:00:00",
-        "latest_close": 60626.9,
-        "note": "The hour still in progress is left out until it closes"
+        "closed_candles": 499,
+        "latest_closed_candle": "2026-11-30 00:00:00",
+        "latest_close": 59538.0,
+        "note": "The day still in progress is left out until it closes"
       },
       "error": null
     },
@@ -29,11 +29,11 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-01T08:00:59.723006+00:00",
-      "finished_at": "2026-12-01T08:00:59.725067+00:00",
+      "started_at": "2026-12-01T09:00:58.316549+00:00",
+      "finished_at": "2026-12-01T09:00:58.319041+00:00",
       "duration_ms": 2,
       "outputs": {
-        "rows_checked": 201,
+        "rows_checked": 499,
         "warnings": [],
         "verdict": "clean"
       },
@@ -42,52 +42,48 @@
     {
       "step": "compute_indicators",
       "employee": "indicator_analyst",
-      "description": "Compute the 24h and 72h moving averages",
+      "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-01T08:00:59.725087+00:00",
-      "finished_at": "2026-12-01T08:00:59.730024+00:00",
-      "duration_ms": 4,
+      "started_at": "2026-12-01T09:00:58.319871+00:00",
+      "finished_at": "2026-12-01T09:00:58.320129+00:00",
+      "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-01 07:00:00",
-        "close": 60626.9,
-        "short_ma": 59397.01,
-        "long_ma": 59484.54,
-        "gap_pct": -0.147,
-        "windows": "24h / 72h"
+        "candle": "2026-11-30 00:00:00",
+        "close": 59538.0,
+        "average_100d": 76889.6,
+        "pct_above_average": -22.57,
+        "window": "100 days"
       },
       "error": null
     },
     {
       "step": "check_signal",
       "employee": "signal_watcher",
-      "description": "Check whether the averages crossed this hour",
+      "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-01T08:00:59.730534+00:00",
-      "finished_at": "2026-12-01T08:00:59.731015+00:00",
+      "started_at": "2026-12-01T09:00:58.320143+00:00",
+      "finished_at": "2026-12-01T09:00:58.320162+00:00",
       "duration_ms": 0,
       "outputs": {
-        "crossover": "none",
-        "trend": "24h below 72h",
-        "what_it_means": "Trend is down, staying out of the market",
-        "new_candles_checked": 1,
-        "missed_candles": 0
+        "trend": "below 100-day average",
+        "what_it_means": "Price is below its 100-day average: stay in cash",
+        "currently_holding": false
       },
       "error": null
     },
     {
       "step": "check_risk",
       "employee": "risk_officer",
-      "description": "Check drawdown against the kill switch and the stop-loss",
+      "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-01T08:00:59.731029+00:00",
-      "finished_at": "2026-12-01T08:00:59.731079+00:00",
+      "started_at": "2026-12-01T09:00:58.320170+00:00",
+      "finished_at": "2026-12-01T09:00:58.320243+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
         "peak_equity": 1016.27,
         "drawdown_pct": -12.25,
-        "kill_switch_at_pct": -20.0,
-        "trading_halted": false,
+        "kill_switch": "disabled for this strategy -- see module docstring",
         "position": "flat, no stop-loss to watch"
       },
       "error": null
@@ -97,13 +93,13 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-01T08:00:59.731089+00:00",
-      "finished_at": "2026-12-01T08:00:59.946069+00:00",
-      "duration_ms": 214,
+      "started_at": "2026-12-01T09:00:58.320265+00:00",
+      "finished_at": "2026-12-01T09:00:58.508326+00:00",
+      "duration_ms": 188,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.107,
+        "score": -0.1165,
         "sample": [
           "Bitcoin reclaims $60,000, Zcash jumps 10% as Anthropic's encryption scare proves theoretical",
           "Zcash holders favor faster 20-second blocks as Foundry seeks mining fixes first",
@@ -119,9 +115,9 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-01T08:00:59.946092+00:00",
-      "finished_at": "2026-12-01T08:01:00.008999+00:00",
-      "duration_ms": 62,
+      "started_at": "2026-12-01T09:00:58.508349+00:00",
+      "finished_at": "2026-12-01T09:00:58.575479+00:00",
+      "duration_ms": 67,
       "outputs": {
         "value": 12,
         "label": "Extreme Fear",
@@ -134,17 +130,18 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-01T08:01:00.009034+00:00",
-      "finished_at": "2026-12-01T08:01:00.009182+00:00",
+      "started_at": "2026-12-01T09:00:58.575508+00:00",
+      "finished_at": "2026-12-01T09:00:58.576151+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 60626.9,
+        "price": 59538.0,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
         "equity": 891.75,
-        "in_position": false
+        "in_position": false,
+        "new_candles_checked": 1
       },
       "error": null
     },
@@ -153,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-01T08:01:00.009193+00:00",
-      "finished_at": "2026-12-01T08:01:00.009539+00:00",
+      "started_at": "2026-12-01T09:00:58.576167+00:00",
+      "finished_at": "2026-12-01T09:00:58.576484+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
