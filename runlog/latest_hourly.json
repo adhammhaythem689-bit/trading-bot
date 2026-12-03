@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261202T000056Z",
-  "started_at": "2026-12-02T00:00:56.527500+00:00",
-  "finished_at": "2026-12-02T00:00:59.582846+00:00",
+  "run_id": "hourly-20261203T000056Z",
+  "started_at": "2026-12-03T00:00:56.729430+00:00",
+  "finished_at": "2026-12-03T00:00:59.664183+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-02T00:00:56.527526+00:00",
-      "finished_at": "2026-12-02T00:00:58.888254+00:00",
-      "duration_ms": 2360,
+      "started_at": "2026-12-03T00:00:56.729463+00:00",
+      "finished_at": "2026-12-03T00:00:59.101933+00:00",
+      "duration_ms": 2372,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-01 00:00:00",
-        "latest_close": 59636.3,
+        "latest_closed_candle": "2026-12-02 00:00:00",
+        "latest_close": 58865.8,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-02T00:00:58.888272+00:00",
-      "finished_at": "2026-12-02T00:00:58.890710+00:00",
+      "started_at": "2026-12-03T00:00:59.101956+00:00",
+      "finished_at": "2026-12-03T00:00:59.104366+00:00",
       "duration_ms": 2,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-02T00:00:58.891528+00:00",
-      "finished_at": "2026-12-02T00:00:58.891783+00:00",
+      "started_at": "2026-12-03T00:00:59.105112+00:00",
+      "finished_at": "2026-12-03T00:00:59.105365+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-01 00:00:00",
-        "close": 59636.3,
-        "average_100d": 76708.59,
-        "pct_above_average": -22.26,
+        "candle": "2026-12-02 00:00:00",
+        "close": 58865.8,
+        "average_100d": 76507.58,
+        "pct_above_average": -23.06,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-02T00:00:58.891796+00:00",
-      "finished_at": "2026-12-02T00:00:58.891816+00:00",
+      "started_at": "2026-12-03T00:00:59.105378+00:00",
+      "finished_at": "2026-12-03T00:00:59.105394+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-02T00:00:58.891823+00:00",
-      "finished_at": "2026-12-02T00:00:58.891895+00:00",
+      "started_at": "2026-12-03T00:00:59.105400+00:00",
+      "finished_at": "2026-12-03T00:00:59.105459+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-02T00:00:58.891906+00:00",
-      "finished_at": "2026-12-02T00:00:59.395134+00:00",
-      "duration_ms": 503,
+      "started_at": "2026-12-03T00:00:59.105467+00:00",
+      "finished_at": "2026-12-03T00:00:59.418338+00:00",
+      "duration_ms": 312,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.1245,
+        "score": -0.0184,
         "sample": [
-          "U.S. Senate committee signs off on Trump's SEC picks on way to final confirmation",
-          "WLFI surges as Trump-backed World Liberty Financial cuts ties with Dolomite lending pool",
-          "Binance executive handled funds linked to drug traffickers after $4.3 billion U.S. settlement: Report"
+          "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
+          "California calls out Kalshi as illegal gambling operation in latest state lawsuit",
+          "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-02T00:00:59.395150+00:00",
-      "finished_at": "2026-12-02T00:00:59.581946+00:00",
-      "duration_ms": 186,
+      "started_at": "2026-12-03T00:00:59.418363+00:00",
+      "finished_at": "2026-12-03T00:00:59.662865+00:00",
+      "duration_ms": 244,
       "outputs": {
-        "value": 12,
+        "value": 13,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-02T00:00:59.581962+00:00",
-      "finished_at": "2026-12-02T00:00:59.582541+00:00",
+      "started_at": "2026-12-03T00:00:59.662898+00:00",
+      "finished_at": "2026-12-03T00:00:59.663766+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 59636.3,
+        "price": 58865.9,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-02T00:00:59.582554+00:00",
-      "finished_at": "2026-12-02T00:00:59.582815+00:00",
+      "started_at": "2026-12-03T00:00:59.663784+00:00",
+      "finished_at": "2026-12-03T00:00:59.664134+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
