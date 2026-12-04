@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261203T000056Z",
-  "started_at": "2026-12-03T00:00:56.729430+00:00",
-  "finished_at": "2026-12-03T00:00:59.664183+00:00",
+  "run_id": "hourly-20261204T000100Z",
+  "started_at": "2026-12-04T00:01:00.072659+00:00",
+  "finished_at": "2026-12-04T00:01:03.143519+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-03T00:00:56.729463+00:00",
-      "finished_at": "2026-12-03T00:00:59.101933+00:00",
-      "duration_ms": 2372,
+      "started_at": "2026-12-04T00:01:00.072696+00:00",
+      "finished_at": "2026-12-04T00:01:02.391950+00:00",
+      "duration_ms": 2319,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-02 00:00:00",
-        "latest_close": 58865.8,
+        "latest_closed_candle": "2026-12-03 00:00:00",
+        "latest_close": 52760.7,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.101956+00:00",
-      "finished_at": "2026-12-03T00:00:59.104366+00:00",
+      "started_at": "2026-12-04T00:01:02.391973+00:00",
+      "finished_at": "2026-12-04T00:01:02.394445+00:00",
       "duration_ms": 2,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.105112+00:00",
-      "finished_at": "2026-12-03T00:00:59.105365+00:00",
+      "started_at": "2026-12-04T00:01:02.395228+00:00",
+      "finished_at": "2026-12-04T00:01:02.395466+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-02 00:00:00",
-        "close": 58865.8,
-        "average_100d": 76507.58,
-        "pct_above_average": -23.06,
+        "candle": "2026-12-03 00:00:00",
+        "close": 52760.7,
+        "average_100d": 76250.1,
+        "pct_above_average": -30.81,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.105378+00:00",
-      "finished_at": "2026-12-03T00:00:59.105394+00:00",
+      "started_at": "2026-12-04T00:01:02.395479+00:00",
+      "finished_at": "2026-12-04T00:01:02.395495+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.105400+00:00",
-      "finished_at": "2026-12-03T00:00:59.105459+00:00",
+      "started_at": "2026-12-04T00:01:02.395501+00:00",
+      "finished_at": "2026-12-04T00:01:02.395558+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.105467+00:00",
-      "finished_at": "2026-12-03T00:00:59.418338+00:00",
-      "duration_ms": 312,
+      "started_at": "2026-12-04T00:01:02.395566+00:00",
+      "finished_at": "2026-12-04T00:01:03.004508+00:00",
+      "duration_ms": 608,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.0184,
+        "score": -0.1316,
         "sample": [
-          "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
-          "California calls out Kalshi as illegal gambling operation in latest state lawsuit",
-          "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open"
+          "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
+          "CFTC proposes new protections for retail investors as it embraces prediction markets",
+          "Bitcoin slid on a cryptography warning that never said which systems were at risk"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.418363+00:00",
-      "finished_at": "2026-12-03T00:00:59.662865+00:00",
-      "duration_ms": 244,
+      "started_at": "2026-12-04T00:01:03.004535+00:00",
+      "finished_at": "2026-12-04T00:01:03.142241+00:00",
+      "duration_ms": 137,
       "outputs": {
-        "value": 13,
+        "value": 6,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.662898+00:00",
-      "finished_at": "2026-12-03T00:00:59.663766+00:00",
+      "started_at": "2026-12-04T00:01:03.142272+00:00",
+      "finished_at": "2026-12-04T00:01:03.143120+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 58865.9,
+        "price": 52760.7,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-03T00:00:59.663784+00:00",
-      "finished_at": "2026-12-03T00:00:59.664134+00:00",
+      "started_at": "2026-12-04T00:01:03.143134+00:00",
+      "finished_at": "2026-12-04T00:01:03.143477+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
