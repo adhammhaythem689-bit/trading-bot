@@ -1096,3 +1096,4 @@ timestamp,event,price,cash,btc,equity,note
 2026-12-02 00:00:00,tick,58865.9,891.74683738615,0.0,891.74683738615,hold | news=neutral fear_greed=13
 2026-12-03 00:00:00,tick,52760.7,891.74683738615,0.0,891.74683738615,hold | news=neutral fear_greed=6
 2026-12-04 00:00:00,tick,45432.7,891.74683738615,0.0,891.74683738615,hold | news=neutral fear_greed=9
+2026-12-05 00:00:00,tick,43027.8,891.74683738615,0.0,891.74683738615,hold | news=neutral fear_greed=8

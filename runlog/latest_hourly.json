@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261205T000046Z",
-  "started_at": "2026-12-05T00:00:46.719576+00:00",
-  "finished_at": "2026-12-05T00:00:49.595655+00:00",
+  "run_id": "hourly-20261206T000058Z",
+  "started_at": "2026-12-06T00:00:58.057132+00:00",
+  "finished_at": "2026-12-06T00:01:00.657956+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-05T00:00:46.719596+00:00",
-      "finished_at": "2026-12-05T00:00:49.054086+00:00",
-      "duration_ms": 2334,
+      "started_at": "2026-12-06T00:00:58.057159+00:00",
+      "finished_at": "2026-12-06T00:01:00.278722+00:00",
+      "duration_ms": 2221,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-04 00:00:00",
-        "latest_close": 45432.7,
+        "latest_closed_candle": "2026-12-05 00:00:00",
+        "latest_close": 43027.7,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.054100+00:00",
-      "finished_at": "2026-12-05T00:00:49.055633+00:00",
+      "started_at": "2026-12-06T00:01:00.278740+00:00",
+      "finished_at": "2026-12-06T00:01:00.280693+00:00",
       "duration_ms": 1,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.056129+00:00",
-      "finished_at": "2026-12-05T00:00:49.056261+00:00",
+      "started_at": "2026-12-06T00:01:00.281319+00:00",
+      "finished_at": "2026-12-06T00:01:00.281507+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-04 00:00:00",
-        "close": 45432.7,
-        "average_100d": 75914.34,
-        "pct_above_average": -40.15,
+        "candle": "2026-12-05 00:00:00",
+        "close": 43027.7,
+        "average_100d": 75541.95,
+        "pct_above_average": -43.04,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.056268+00:00",
-      "finished_at": "2026-12-05T00:00:49.056276+00:00",
+      "started_at": "2026-12-06T00:01:00.281517+00:00",
+      "finished_at": "2026-12-06T00:01:00.281529+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.056280+00:00",
-      "finished_at": "2026-12-05T00:00:49.056313+00:00",
+      "started_at": "2026-12-06T00:01:00.281534+00:00",
+      "finished_at": "2026-12-06T00:01:00.281579+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.056316+00:00",
-      "finished_at": "2026-12-05T00:00:49.415176+00:00",
-      "duration_ms": 358,
+      "started_at": "2026-12-06T00:01:00.281585+00:00",
+      "finished_at": "2026-12-06T00:01:00.515893+00:00",
+      "duration_ms": 234,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.0868,
+        "score": -0.0893,
         "sample": [
-          "Custody firm Anchorage says it was never Trump Media's bitcoin custodian, despite SEC filings",
-          "Trump Media reportedly hit by margin call on bitcoin-backed $200 million loan",
-          "Kraken parent Payward clears key hurdle to become U.S. crypto trust bank"
+          "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
+          "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
+          "FinCEN delays U.S. transfer ban on crypto exchange MEXC over money laundering concerns"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.415188+00:00",
-      "finished_at": "2026-12-05T00:00:49.595102+00:00",
-      "duration_ms": 179,
+      "started_at": "2026-12-06T00:01:00.515916+00:00",
+      "finished_at": "2026-12-06T00:01:00.656895+00:00",
+      "duration_ms": 140,
       "outputs": {
-        "value": 9,
+        "value": 8,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.595114+00:00",
-      "finished_at": "2026-12-05T00:00:49.595457+00:00",
+      "started_at": "2026-12-06T00:01:00.656919+00:00",
+      "finished_at": "2026-12-06T00:01:00.657647+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 45432.7,
+        "price": 43027.8,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-05T00:00:49.595464+00:00",
-      "finished_at": "2026-12-05T00:00:49.595636+00:00",
+      "started_at": "2026-12-06T00:01:00.657658+00:00",
+      "finished_at": "2026-12-06T00:01:00.657923+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
