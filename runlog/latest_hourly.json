@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261206T000058Z",
-  "started_at": "2026-12-06T00:00:58.057132+00:00",
-  "finished_at": "2026-12-06T00:01:00.657956+00:00",
+  "run_id": "hourly-20261207T000046Z",
+  "started_at": "2026-12-07T00:00:46.709988+00:00",
+  "finished_at": "2026-12-07T00:00:49.478462+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-06T00:00:58.057159+00:00",
-      "finished_at": "2026-12-06T00:01:00.278722+00:00",
-      "duration_ms": 2221,
+      "started_at": "2026-12-07T00:00:46.710010+00:00",
+      "finished_at": "2026-12-07T00:00:49.042437+00:00",
+      "duration_ms": 2332,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-05 00:00:00",
-        "latest_close": 43027.7,
+        "latest_closed_candle": "2026-12-06 00:00:00",
+        "latest_close": 46385.8,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.278740+00:00",
-      "finished_at": "2026-12-06T00:01:00.280693+00:00",
+      "started_at": "2026-12-07T00:00:49.042455+00:00",
+      "finished_at": "2026-12-07T00:00:49.044129+00:00",
       "duration_ms": 1,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.281319+00:00",
-      "finished_at": "2026-12-06T00:01:00.281507+00:00",
+      "started_at": "2026-12-07T00:00:49.044625+00:00",
+      "finished_at": "2026-12-07T00:00:49.044761+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-05 00:00:00",
-        "close": 43027.7,
-        "average_100d": 75541.95,
-        "pct_above_average": -43.04,
+        "candle": "2026-12-06 00:00:00",
+        "close": 46385.8,
+        "average_100d": 75227.39,
+        "pct_above_average": -38.34,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.281517+00:00",
-      "finished_at": "2026-12-06T00:01:00.281529+00:00",
+      "started_at": "2026-12-07T00:00:49.044769+00:00",
+      "finished_at": "2026-12-07T00:00:49.044778+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.281534+00:00",
-      "finished_at": "2026-12-06T00:01:00.281579+00:00",
+      "started_at": "2026-12-07T00:00:49.044782+00:00",
+      "finished_at": "2026-12-07T00:00:49.044815+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.281585+00:00",
-      "finished_at": "2026-12-06T00:01:00.515893+00:00",
-      "duration_ms": 234,
+      "started_at": "2026-12-07T00:00:49.044819+00:00",
+      "finished_at": "2026-12-07T00:00:49.324512+00:00",
+      "duration_ms": 279,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.0893,
+        "score": -0.1226,
         "sample": [
-          "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
-          "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
-          "FinCEN delays U.S. transfer ban on crypto exchange MEXC over money laundering concerns"
+          "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
+          "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
+          "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.515916+00:00",
-      "finished_at": "2026-12-06T00:01:00.656895+00:00",
-      "duration_ms": 140,
+      "started_at": "2026-12-07T00:00:49.324527+00:00",
+      "finished_at": "2026-12-07T00:00:49.477636+00:00",
+      "duration_ms": 153,
       "outputs": {
-        "value": 8,
+        "value": 6,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.656919+00:00",
-      "finished_at": "2026-12-06T00:01:00.657647+00:00",
+      "started_at": "2026-12-07T00:00:49.477649+00:00",
+      "finished_at": "2026-12-07T00:00:49.478220+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 43027.8,
+        "price": 46385.8,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-06T00:01:00.657658+00:00",
-      "finished_at": "2026-12-06T00:01:00.657923+00:00",
+      "started_at": "2026-12-07T00:00:49.478228+00:00",
+      "finished_at": "2026-12-07T00:00:49.478439+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
