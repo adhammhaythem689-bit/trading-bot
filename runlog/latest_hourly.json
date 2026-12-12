@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261211T000056Z",
-  "started_at": "2026-12-11T00:00:56.306879+00:00",
-  "finished_at": "2026-12-11T00:00:59.148822+00:00",
+  "run_id": "hourly-20261212T000055Z",
+  "started_at": "2026-12-12T00:00:55.075535+00:00",
+  "finished_at": "2026-12-12T00:00:57.672337+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-11T00:00:56.306914+00:00",
-      "finished_at": "2026-12-11T00:00:58.646905+00:00",
-      "duration_ms": 2339,
+      "started_at": "2026-12-12T00:00:55.075561+00:00",
+      "finished_at": "2026-12-12T00:00:57.295543+00:00",
+      "duration_ms": 2219,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-10 00:00:00",
-        "latest_close": 46866.6,
+        "latest_closed_candle": "2026-12-11 00:00:00",
+        "latest_close": 46932.7,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-11T00:00:58.646923+00:00",
-      "finished_at": "2026-12-11T00:00:58.648727+00:00",
+      "started_at": "2026-12-12T00:00:57.295560+00:00",
+      "finished_at": "2026-12-12T00:00:57.297515+00:00",
       "duration_ms": 1,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-11T00:00:58.649308+00:00",
-      "finished_at": "2026-12-11T00:00:58.649472+00:00",
+      "started_at": "2026-12-12T00:00:57.298159+00:00",
+      "finished_at": "2026-12-12T00:00:57.298343+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-10 00:00:00",
-        "close": 46866.6,
-        "average_100d": 74028.47,
-        "pct_above_average": -36.69,
+        "candle": "2026-12-11 00:00:00",
+        "close": 46932.7,
+        "average_100d": 73724.75,
+        "pct_above_average": -36.34,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-11T00:00:58.649479+00:00",
-      "finished_at": "2026-12-11T00:00:58.649489+00:00",
+      "started_at": "2026-12-12T00:00:57.298353+00:00",
+      "finished_at": "2026-12-12T00:00:57.298365+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-11T00:00:58.649493+00:00",
-      "finished_at": "2026-12-11T00:00:58.649531+00:00",
+      "started_at": "2026-12-12T00:00:57.298389+00:00",
+      "finished_at": "2026-12-12T00:00:57.298453+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-11T00:00:58.649535+00:00",
-      "finished_at": "2026-12-11T00:00:59.009613+00:00",
-      "duration_ms": 360,
+      "started_at": "2026-12-12T00:00:57.298460+00:00",
+      "finished_at": "2026-12-12T00:00:57.532605+00:00",
+      "duration_ms": 234,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.0549,
+        "score": -0.1223,
         "sample": [
-          "Bessent's U.S. financial-stability council boosts AI, sees government itself as top threat",
-          "Wave of U.S. rules coming for crypto, prediction markets in 2027, despite legislative gap",
-          "Crypto has more blockchains than it can pay for. 2027 might close more of them"
+          "After AI ate the seed funding, crypto venture faces 2027 reckoning",
+          "AI agents went mainstream in 2026, but their use of crypto was mostly limited to micropayments. That might not change in 2027",
+          "Kraken owner Payward offered to buy FalconX for around $2 billion last year"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-11T00:00:59.009638+00:00",
-      "finished_at": "2026-12-11T00:00:59.147156+00:00",
-      "duration_ms": 137,
+      "started_at": "2026-12-12T00:00:57.532628+00:00",
+      "finished_at": "2026-12-12T00:00:57.671273+00:00",
+      "duration_ms": 138,
       "outputs": {
-        "value": 5,
+        "value": 7,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-11T00:00:59.147187+00:00",
-      "finished_at": "2026-12-11T00:00:59.148055+00:00",
+      "started_at": "2026-12-12T00:00:57.671298+00:00",
+      "finished_at": "2026-12-12T00:00:57.672024+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 46877.0,
+        "price": 46932.7,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-11T00:00:59.148068+00:00",
-      "finished_at": "2026-12-11T00:00:59.148762+00:00",
+      "started_at": "2026-12-12T00:00:57.672034+00:00",
+      "finished_at": "2026-12-12T00:00:57.672305+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
