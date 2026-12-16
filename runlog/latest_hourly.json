@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261215T000058Z",
-  "started_at": "2026-12-15T00:00:58.178913+00:00",
-  "finished_at": "2026-12-15T00:01:00.987490+00:00",
+  "run_id": "hourly-20261216T000047Z",
+  "started_at": "2026-12-16T00:00:47.353958+00:00",
+  "finished_at": "2026-12-16T00:00:50.275588+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-15T00:00:58.178947+00:00",
-      "finished_at": "2026-12-15T00:01:00.536283+00:00",
-      "duration_ms": 2357,
+      "started_at": "2026-12-16T00:00:47.353991+00:00",
+      "finished_at": "2026-12-16T00:00:49.698057+00:00",
+      "duration_ms": 2344,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-14 00:00:00",
-        "latest_close": 45700.0,
+        "latest_closed_candle": "2026-12-15 00:00:00",
+        "latest_close": 44238.6,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.536302+00:00",
-      "finished_at": "2026-12-15T00:01:00.538286+00:00",
+      "started_at": "2026-12-16T00:00:49.698075+00:00",
+      "finished_at": "2026-12-16T00:00:49.699724+00:00",
       "duration_ms": 1,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.538884+00:00",
-      "finished_at": "2026-12-15T00:01:00.539062+00:00",
+      "started_at": "2026-12-16T00:00:49.700227+00:00",
+      "finished_at": "2026-12-16T00:00:49.700366+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-14 00:00:00",
-        "close": 45700.0,
-        "average_100d": 72725.67,
-        "pct_above_average": -37.16,
+        "candle": "2026-12-15 00:00:00",
+        "close": 44238.6,
+        "average_100d": 72364.71,
+        "pct_above_average": -38.87,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.539072+00:00",
-      "finished_at": "2026-12-15T00:01:00.539084+00:00",
+      "started_at": "2026-12-16T00:00:49.700374+00:00",
+      "finished_at": "2026-12-16T00:00:49.700383+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.539089+00:00",
-      "finished_at": "2026-12-15T00:01:00.539153+00:00",
+      "started_at": "2026-12-16T00:00:49.700387+00:00",
+      "finished_at": "2026-12-16T00:00:49.700421+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.539159+00:00",
-      "finished_at": "2026-12-15T00:01:00.739155+00:00",
-      "duration_ms": 200,
+      "started_at": "2026-12-16T00:00:49.700425+00:00",
+      "finished_at": "2026-12-16T00:00:50.079678+00:00",
+      "duration_ms": 379,
       "outputs": {
         "headlines": 40,
         "sentiment": "neutral",
-        "score": -0.0891,
+        "score": -0.0629,
         "sample": [
-          "Twenty-four U.S. states sue CFTC over prediction markets 'public interest' rule",
-          "U.S. application window opens for stablecoin issuers, and OCC urges rapid action",
-          "Massachusetts' top court re-opens door for state to halt Kalshi sports betting"
+          "U.S. CFTC weighs wider trading hours, hearing from crypto veterans in 24/7 action",
+          "WisdomTree gets SEC relief that could open $16 trillion ETF market for tokenization",
+          "U.S. Senator Warren previews next year, grilling Trump banking chief over World Liberty"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.739180+00:00",
-      "finished_at": "2026-12-15T00:01:00.986381+00:00",
-      "duration_ms": 247,
+      "started_at": "2026-12-16T00:00:50.079702+00:00",
+      "finished_at": "2026-12-16T00:00:50.274522+00:00",
+      "duration_ms": 194,
       "outputs": {
-        "value": 5,
+        "value": 6,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.986409+00:00",
-      "finished_at": "2026-12-15T00:01:00.987158+00:00",
+      "started_at": "2026-12-16T00:00:50.274551+00:00",
+      "finished_at": "2026-12-16T00:00:50.275273+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 45700.0,
+        "price": 44238.7,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-15T00:01:00.987169+00:00",
-      "finished_at": "2026-12-15T00:01:00.987455+00:00",
+      "started_at": "2026-12-16T00:00:50.275281+00:00",
+      "finished_at": "2026-12-16T00:00:50.275560+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
