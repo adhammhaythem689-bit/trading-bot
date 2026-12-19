@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261218T000059Z",
-  "started_at": "2026-12-18T00:00:59.903985+00:00",
-  "finished_at": "2026-12-18T00:01:02.491583+00:00",
+  "run_id": "hourly-20261219T000100Z",
+  "started_at": "2026-12-19T00:01:00.535008+00:00",
+  "finished_at": "2026-12-19T00:01:03.148853+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-18T00:00:59.904021+00:00",
-      "finished_at": "2026-12-18T00:01:02.127040+00:00",
-      "duration_ms": 2223,
+      "started_at": "2026-12-19T00:01:00.535043+00:00",
+      "finished_at": "2026-12-19T00:01:02.767063+00:00",
+      "duration_ms": 2232,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-17 00:00:00",
-        "latest_close": 44774.6,
+        "latest_closed_candle": "2026-12-18 00:00:00",
+        "latest_close": 45700.1,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.127061+00:00",
-      "finished_at": "2026-12-18T00:01:02.129607+00:00",
+      "started_at": "2026-12-19T00:01:02.767086+00:00",
+      "finished_at": "2026-12-19T00:01:02.769460+00:00",
       "duration_ms": 2,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.130436+00:00",
-      "finished_at": "2026-12-18T00:01:02.130704+00:00",
+      "started_at": "2026-12-19T00:01:02.770240+00:00",
+      "finished_at": "2026-12-19T00:01:02.770462+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-17 00:00:00",
-        "close": 44774.6,
-        "average_100d": 71676.87,
-        "pct_above_average": -37.53,
+        "candle": "2026-12-18 00:00:00",
+        "close": 45700.1,
+        "average_100d": 71350.98,
+        "pct_above_average": -35.95,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.130718+00:00",
-      "finished_at": "2026-12-18T00:01:02.130739+00:00",
+      "started_at": "2026-12-19T00:01:02.770473+00:00",
+      "finished_at": "2026-12-19T00:01:02.770487+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.130747+00:00",
-      "finished_at": "2026-12-18T00:01:02.130820+00:00",
+      "started_at": "2026-12-19T00:01:02.770492+00:00",
+      "finished_at": "2026-12-19T00:01:02.770565+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.130831+00:00",
-      "finished_at": "2026-12-18T00:01:02.396875+00:00",
-      "duration_ms": 266,
+      "started_at": "2026-12-19T00:01:02.770572+00:00",
+      "finished_at": "2026-12-19T00:01:02.995392+00:00",
+      "duration_ms": 224,
       "outputs": {
         "headlines": 35,
         "sentiment": "neutral",
-        "score": -0.0429,
+        "score": -0.0266,
         "sample": [
-          "Cash App builder Block to pay $1 billion to settle Bank Secrecy Act violations",
-          "UBS joins stablecoin reserve race with new fund, plans tokenized shares for 2027",
-          "Coinbase\u2019s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats"
+          "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
+          "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
+          "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization"
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.396898+00:00",
-      "finished_at": "2026-12-18T00:01:02.490171+00:00",
-      "duration_ms": 93,
+      "started_at": "2026-12-19T00:01:02.995416+00:00",
+      "finished_at": "2026-12-19T00:01:03.147551+00:00",
+      "duration_ms": 152,
       "outputs": {
-        "value": 8,
+        "value": 12,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.490201+00:00",
-      "finished_at": "2026-12-18T00:01:02.491085+00:00",
+      "started_at": "2026-12-19T00:01:03.147580+00:00",
+      "finished_at": "2026-12-19T00:01:03.148365+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 44774.6,
+        "price": 45700.1,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-18T00:01:02.491101+00:00",
-      "finished_at": "2026-12-18T00:01:02.491539+00:00",
+      "started_at": "2026-12-19T00:01:03.148379+00:00",
+      "finished_at": "2026-12-19T00:01:03.148805+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
