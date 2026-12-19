@@ -1,4 +1,3 @@
-{"run_id": "experiments-20261211T120057Z", "started_at": "2026-12-11T12:00:57.720304+00:00", "finished_at": "2026-12-11T12:01:04.603914+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
 {"run_id": "experiments-20261211T130102Z", "started_at": "2026-12-11T13:01:02.159922+00:00", "finished_at": "2026-12-11T13:01:09.061476+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
 {"run_id": "experiments-20261211T140100Z", "started_at": "2026-12-11T14:01:00.633790+00:00", "finished_at": "2026-12-11T14:01:07.754859+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
 {"run_id": "experiments-20261211T150103Z", "started_at": "2026-12-11T15:01:03.708034+00:00", "finished_at": "2026-12-11T15:01:10.698186+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
@@ -198,3 +197,4 @@
 {"run_id": "experiments-20261219T170056Z", "started_at": "2026-12-19T17:00:56.780668+00:00", "finished_at": "2026-12-19T17:01:03.848788+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
 {"run_id": "experiments-20261219T180111Z", "started_at": "2026-12-19T18:01:11.262726+00:00", "finished_at": "2026-12-19T18:01:18.383220+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
 {"run_id": "experiments-20261219T190104Z", "started_at": "2026-12-19T19:01:04.220694+00:00", "finished_at": "2026-12-19T19:01:10.929162+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
+{"run_id": "experiments-20261219T200058Z", "started_at": "2026-12-19T20:00:58.661277+00:00", "finished_at": "2026-12-19T20:01:05.683505+00:00", "status": "done", "summary": "3/5 experiments traded on a new candle"}
