@@ -1,166 +1,109 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261223T000102Z",
-  "started_at": "2026-12-23T00:01:02.911968+00:00",
-  "finished_at": "2026-12-23T00:01:05.713106+00:00",
-  "status": "done",
-  "summary": "hold",
+  "run_id": "hourly-20261223T023049Z",
+  "started_at": "2026-12-23T02:30:49.144343+00:00",
+  "finished_at": "2026-12-23T02:31:00.152832+00:00",
+  "status": "error",
+  "summary": "Failed at step 'fetch_prices': RequestTimeout: kraken GET https://api.kraken.com/0/public/AssetPairs",
   "trigger": "repository_dispatch",
   "steps": [
     {
       "step": "fetch_prices",
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:02.912001+00:00",
-      "finished_at": "2026-12-23T00:01:05.273884+00:00",
-      "duration_ms": 2361,
-      "outputs": {
-        "source": "Kraken BTC/USD",
-        "closed_candles": 499,
-        "latest_closed_candle": "2026-12-22 00:00:00",
-        "latest_close": 47965.6,
-        "note": "The day still in progress is left out until it closes"
-      },
-      "error": null
+      "status": "error",
+      "started_at": "2026-12-23T02:30:49.144376+00:00",
+      "finished_at": "2026-12-23T02:31:00.152792+00:00",
+      "duration_ms": 11008,
+      "outputs": {},
+      "error": "RequestTimeout: kraken GET https://api.kraken.com/0/public/AssetPairs"
     },
     {
       "step": "check_data",
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.273901+00:00",
-      "finished_at": "2026-12-23T00:01:05.275945+00:00",
-      "duration_ms": 2,
-      "outputs": {
-        "rows_checked": 499,
-        "warnings": [],
-        "verdict": "clean"
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "compute_indicators",
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.276548+00:00",
-      "finished_at": "2026-12-23T00:01:05.276742+00:00",
-      "duration_ms": 0,
-      "outputs": {
-        "candle": "2026-12-22 00:00:00",
-        "close": 47965.6,
-        "average_100d": 70136.87,
-        "pct_above_average": -31.61,
-        "window": "100 days"
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "check_signal",
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.276753+00:00",
-      "finished_at": "2026-12-23T00:01:05.276766+00:00",
-      "duration_ms": 0,
-      "outputs": {
-        "trend": "below 100-day average",
-        "what_it_means": "Price is below its 100-day average: stay in cash",
-        "currently_holding": false
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "check_risk",
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.276772+00:00",
-      "finished_at": "2026-12-23T00:01:05.276820+00:00",
-      "duration_ms": 0,
-      "outputs": {
-        "equity": 891.75,
-        "peak_equity": 1016.27,
-        "drawdown_pct": -12.25,
-        "kill_switch": "disabled for this strategy -- see module docstring",
-        "position": "flat, no stop-loss to watch"
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "read_news",
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.276826+00:00",
-      "finished_at": "2026-12-23T00:01:05.566505+00:00",
-      "duration_ms": 289,
-      "outputs": {
-        "headlines": 35,
-        "sentiment": "neutral",
-        "score": 0.0209,
-        "sample": [
-          "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
-          "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
-          "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal"
-        ],
-        "feeds_failed": [],
-        "used_for_decisions": "no, logged for future research only"
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "read_mood",
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.566529+00:00",
-      "finished_at": "2026-12-23T00:01:05.711995+00:00",
-      "duration_ms": 145,
-      "outputs": {
-        "value": 10,
-        "label": "Extreme Fear",
-        "used_for_decisions": "no, logged for future research only"
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "decide_trade",
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.712022+00:00",
-      "finished_at": "2026-12-23T00:01:05.712770+00:00",
-      "duration_ms": 0,
-      "outputs": {
-        "decision": "hold",
-        "price": 47961.0,
-        "cash_before": 891.75,
-        "cash_after": 891.75,
-        "btc_after": 0.0,
-        "equity": 891.75,
-        "in_position": false,
-        "new_candles_checked": 1
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     },
     {
       "step": "save_state",
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
-      "status": "done",
-      "started_at": "2026-12-23T00:01:05.712782+00:00",
-      "finished_at": "2026-12-23T00:01:05.713072+00:00",
-      "duration_ms": 0,
-      "outputs": {
-        "files": [
-          "paper_state.json",
-          "paper_trade_log.csv",
-          "market_context_log.csv"
-        ],
-        "pushed_by": "GitHub Actions, right after this run"
-      },
+      "status": "not_reached",
+      "started_at": null,
+      "finished_at": null,
+      "duration_ms": null,
+      "outputs": {},
       "error": null
     }
   ]
