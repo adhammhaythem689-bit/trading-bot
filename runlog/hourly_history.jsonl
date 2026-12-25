@@ -1,4 +1,3 @@
-{"run_id": "hourly-20261124T020059Z", "started_at": "2026-11-24T02:00:59.725684+00:00", "finished_at": "2026-11-24T02:01:02.231827+00:00", "status": "done", "summary": "hold"}
 {"run_id": "hourly-20261124T030101Z", "started_at": "2026-11-24T03:01:01.658158+00:00", "finished_at": "2026-11-24T03:01:04.404618+00:00", "status": "done", "summary": "hold"}
 {"run_id": "hourly-20261124T040045Z", "started_at": "2026-11-24T04:00:45.414887+00:00", "finished_at": "2026-11-24T04:00:48.645410+00:00", "status": "done", "summary": "hold"}
 {"run_id": "hourly-20261124T050055Z", "started_at": "2026-11-24T05:00:55.263515+00:00", "finished_at": "2026-11-24T05:00:57.958629+00:00", "status": "done", "summary": "hold"}
@@ -198,3 +197,4 @@
 {"run_id": "hourly-20261223T000102Z", "started_at": "2026-12-23T00:01:02.911968+00:00", "finished_at": "2026-12-23T00:01:05.713106+00:00", "status": "done", "summary": "hold"}
 {"run_id": "hourly-20261223T023049Z", "started_at": "2026-12-23T02:30:49.144343+00:00", "finished_at": "2026-12-23T02:31:00.152832+00:00", "status": "error", "summary": "Failed at step 'fetch_prices': RequestTimeout: kraken GET https://api.kraken.com/0/public/AssetPairs"}
 {"run_id": "hourly-20261224T000102Z", "started_at": "2026-12-24T00:01:02.278963+00:00", "finished_at": "2026-12-24T00:01:04.793619+00:00", "status": "done", "summary": "hold"}
+{"run_id": "hourly-20261225T000056Z", "started_at": "2026-12-25T00:00:56.839873+00:00", "finished_at": "2026-12-25T00:00:59.724766+00:00", "status": "done", "summary": "hold"}
