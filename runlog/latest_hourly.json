@@ -1,8 +1,8 @@
 {
   "run_type": "hourly",
-  "run_id": "hourly-20261226T000100Z",
-  "started_at": "2026-12-26T00:01:00.645951+00:00",
-  "finished_at": "2026-12-26T00:01:03.229421+00:00",
+  "run_id": "hourly-20261227T000101Z",
+  "started_at": "2026-12-27T00:01:01.828132+00:00",
+  "finished_at": "2026-12-27T00:01:04.740892+00:00",
   "status": "done",
   "summary": "hold",
   "trigger": "repository_dispatch",
@@ -12,14 +12,14 @@
       "employee": "price_fetcher",
       "description": "Pull the latest daily BTC/USD candles from Kraken",
       "status": "done",
-      "started_at": "2026-12-26T00:01:00.645988+00:00",
-      "finished_at": "2026-12-26T00:01:02.867096+00:00",
-      "duration_ms": 2221,
+      "started_at": "2026-12-27T00:01:01.828164+00:00",
+      "finished_at": "2026-12-27T00:01:04.186083+00:00",
+      "duration_ms": 2357,
       "outputs": {
         "source": "Kraken BTC/USD",
         "closed_candles": 499,
-        "latest_closed_candle": "2026-12-25 00:00:00",
-        "latest_close": 49864.7,
+        "latest_closed_candle": "2026-12-26 00:00:00",
+        "latest_close": 49298.1,
         "note": "The day still in progress is left out until it closes"
       },
       "error": null
@@ -29,8 +29,8 @@
       "employee": "data_checker",
       "description": "Check the candles for gaps, duplicates and bad prices",
       "status": "done",
-      "started_at": "2026-12-26T00:01:02.867119+00:00",
-      "finished_at": "2026-12-26T00:01:02.869467+00:00",
+      "started_at": "2026-12-27T00:01:04.186105+00:00",
+      "finished_at": "2026-12-27T00:01:04.188499+00:00",
       "duration_ms": 2,
       "outputs": {
         "rows_checked": 499,
@@ -44,14 +44,14 @@
       "employee": "indicator_analyst",
       "description": "Compute the 100-day average price",
       "status": "done",
-      "started_at": "2026-12-26T00:01:02.870215+00:00",
-      "finished_at": "2026-12-26T00:01:02.870414+00:00",
+      "started_at": "2026-12-27T00:01:04.189284+00:00",
+      "finished_at": "2026-12-27T00:01:04.189517+00:00",
       "duration_ms": 0,
       "outputs": {
-        "candle": "2026-12-25 00:00:00",
-        "close": 49864.7,
-        "average_100d": 69298.15,
-        "pct_above_average": -28.04,
+        "candle": "2026-12-26 00:00:00",
+        "close": 49298.1,
+        "average_100d": 69027.58,
+        "pct_above_average": -28.58,
         "window": "100 days"
       },
       "error": null
@@ -61,8 +61,8 @@
       "employee": "signal_watcher",
       "description": "Check whether price is above or below its average",
       "status": "done",
-      "started_at": "2026-12-26T00:01:02.870425+00:00",
-      "finished_at": "2026-12-26T00:01:02.870438+00:00",
+      "started_at": "2026-12-27T00:01:04.189530+00:00",
+      "finished_at": "2026-12-27T00:01:04.189546+00:00",
       "duration_ms": 0,
       "outputs": {
         "trend": "below 100-day average",
@@ -76,8 +76,8 @@
       "employee": "risk_officer",
       "description": "Check the stop-loss distance (no kill switch on this strategy)",
       "status": "done",
-      "started_at": "2026-12-26T00:01:02.870444+00:00",
-      "finished_at": "2026-12-26T00:01:02.870497+00:00",
+      "started_at": "2026-12-27T00:01:04.189553+00:00",
+      "finished_at": "2026-12-27T00:01:04.189613+00:00",
       "duration_ms": 0,
       "outputs": {
         "equity": 891.75,
@@ -93,17 +93,17 @@
       "employee": "news_reader",
       "description": "Read crypto headlines and score their sentiment",
       "status": "done",
-      "started_at": "2026-12-26T00:01:02.870503+00:00",
-      "finished_at": "2026-12-26T00:01:03.090516+00:00",
-      "duration_ms": 220,
+      "started_at": "2026-12-27T00:01:04.189621+00:00",
+      "finished_at": "2026-12-27T00:01:04.555745+00:00",
+      "duration_ms": 366,
       "outputs": {
         "headlines": 35,
         "sentiment": "neutral",
-        "score": -0.0033,
+        "score": -0.0091,
         "sample": [
-          "Inside Venice, bitcoin pioneer Erik Voorhees\u2019 $1 billion private AI company",
-          "It\u2019s time to update the store-of-value definition in the age of AI and hacking",
-          "Coinbase exploited for more than $80 million through deposit-processing bug"
+          "Bitcoin\u2019s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+          "AI models built to catch bitcoin criminals look far better on paper than they are",
+          "Japan\u2019s biggest power company sold its bitcoin miner business. An onsen may give it a second life."
         ],
         "feeds_failed": [],
         "used_for_decisions": "no, logged for future research only"
@@ -115,11 +115,11 @@
       "employee": "mood_analyst",
       "description": "Read the Crypto Fear & Greed index",
       "status": "done",
-      "started_at": "2026-12-26T00:01:03.090541+00:00",
-      "finished_at": "2026-12-26T00:01:03.228183+00:00",
-      "duration_ms": 137,
+      "started_at": "2026-12-27T00:01:04.555771+00:00",
+      "finished_at": "2026-12-27T00:01:04.739520+00:00",
+      "duration_ms": 183,
       "outputs": {
-        "value": 15,
+        "value": 16,
         "label": "Extreme Fear",
         "used_for_decisions": "no, logged for future research only"
       },
@@ -130,12 +130,12 @@
       "employee": "trader",
       "description": "Decide buy / sell / hold and update the paper portfolio",
       "status": "done",
-      "started_at": "2026-12-26T00:01:03.228212+00:00",
-      "finished_at": "2026-12-26T00:01:03.229017+00:00",
+      "started_at": "2026-12-27T00:01:04.739550+00:00",
+      "finished_at": "2026-12-27T00:01:04.740367+00:00",
       "duration_ms": 0,
       "outputs": {
         "decision": "hold",
-        "price": 49864.8,
+        "price": 49298.1,
         "cash_before": 891.75,
         "cash_after": 891.75,
         "btc_after": 0.0,
@@ -150,8 +150,8 @@
       "employee": "record_keeper",
       "description": "Save the portfolio and logs for GitHub to commit",
       "status": "done",
-      "started_at": "2026-12-26T00:01:03.229032+00:00",
-      "finished_at": "2026-12-26T00:01:03.229378+00:00",
+      "started_at": "2026-12-27T00:01:04.740380+00:00",
+      "finished_at": "2026-12-27T00:01:04.740835+00:00",
       "duration_ms": 0,
       "outputs": {
         "files": [
