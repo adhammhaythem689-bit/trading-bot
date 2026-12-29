@@ -1,15 +1,15 @@
 {
-  "cash": 0.0,
-  "btc": 0.020813834477382023,
-  "in_position": true,
-  "entry_price": 47972.9,
+  "cash": 1021.232699342754,
+  "btc": 0.0,
+  "in_position": false,
+  "entry_price": 0.0,
   "stopped": false,
-  "peak_equity": 1021.7573786450267,
+  "peak_equity": 1022.7668496171798,
   "halted": false,
-  "last_candle_ts": "2026-12-29 03:00:00",
+  "last_candle_ts": "2026-12-29 04:00:00",
   "start_price": 81121.2,
   "started_at": "2026-10-18T22:38:43.117255+00:00",
   "starting_cash": 1000.0,
-  "trades": 0,
+  "trades": 1,
   "cost_basis": 1000.0
 }

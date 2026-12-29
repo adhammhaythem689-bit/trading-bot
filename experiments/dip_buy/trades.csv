@@ -1,2 +1,3 @@
 time,action,reason,price,pnl_pct,candle
 2026-12-28T08:01:09.185477+00:00,BUY,signal,47972.9,,
+2026-12-29T05:01:02.308798+00:00,SELL,signal,49138.8,2.12,now
